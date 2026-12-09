@@ -4,5 +4,5 @@ import { defineConfig } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
     site: 'https://alt-f2.github.io/',
-    base: '/my-portfolio',
+    base: 'https://and-ized.com',
 });
