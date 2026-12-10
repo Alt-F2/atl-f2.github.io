@@ -1,0 +1,112 @@
+---
+import { icons as devicon } from "@iconify-json/devicon";
+import { icons as lucide, type IconifyJSON } from "@iconify-json/lucide";
+import {
+    siDocker,
+    siDynatrace,
+    siFastapi,
+    siJenkins,
+    siKubernetes,
+    siModelcontextprotocol,
+    siPython,
+    siReact,
+    siScikitlearn,
+    siSpringboot,
+    siTensorflow,
+    siTypescript,
+} from "simple-icons";
+
+interface Props {
+    skills: string[];
+}
+
+const { skills } = Astro.props;
+
+type Icon = { body: string; viewBox: string; color?: string };
+
+function brand(icon: { path: string; hex: string }): Icon {
+    return { body: `<path d="${icon.path}" />`, viewBox: "0 0 24 24", color: `#${icon.hex}` };
+}
+
+function pictogram(collection: IconifyJSON, name: string): Icon {
+    const icon = collection.icons[name];
+    if (!icon) throw new Error(`Missing ${collection.prefix} icon: ${name}`);
+
+    return {
+        body: icon.body,
+        viewBox: `0 0 ${icon.width ?? collection.width ?? 16} ${icon.height ?? collection.height ?? 16}`,
+        color: collection === lucide ? "#386b99" : undefined,
+    };
+}
+
+const icons: Record<string, Icon> = {
+    "Agentic AI": pictogram(lucide, "bot"),
+    LLMs: pictogram(lucide, "brain-circuit"),
+    "Generative AI": pictogram(lucide, "sparkles"),
+    MCP: brand(siModelcontextprotocol),
+    "Prompt engineering": pictogram(lucide, "message-square-text"),
+    "Context engineering": pictogram(lucide, "text-search"),
+    "AI guardrails": pictogram(lucide, "shield-check"),
+    "scikit-learn": brand(siScikitlearn),
+    TensorFlow: brand(siTensorflow),
+    Python: brand(siPython),
+    Java: pictogram(devicon, "java"),
+    TypeScript: brand(siTypescript),
+    SQL: pictogram(lucide, "database"),
+    "Spring Boot": brand(siSpringboot),
+    FastAPI: brand(siFastapi),
+    "REST APIs": pictogram(lucide, "network"),
+    React: brand(siReact),
+    Docker: brand(siDocker),
+    Kubernetes: brand(siKubernetes),
+    Jenkins: brand(siJenkins),
+    "CI/CD": pictogram(lucide, "workflow"),
+    Dynatrace: brand(siDynatrace),
+    Playwright: pictogram(devicon, "playwright"),
+    "API testing": pictogram(lucide, "test-tubes"),
+};
+
+for (const skill of skills) {
+    if (!icons[skill]) throw new Error(`Missing icon for skill: ${skill}`);
+}
+---
+
+<ul class="skills">
+    {skills.map((skill) => (
+        <li>
+            <svg
+                viewBox={icons[skill].viewBox}
+                fill="currentColor"
+                style={icons[skill].color && `color: ${icons[skill].color}`}
+                aria-hidden="true"
+                set:html={icons[skill].body}
+            />
+            <span>{skill}</span>
+        </li>
+    ))}
+</ul>
+
+<style>
+    .skills {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 2rem 1rem;
+        margin: 0;
+        padding: 1rem 0;
+        list-style: none;
+    }
+
+    li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        text-align: center;
+        font-weight: 600;
+    }
+
+    svg {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+</style>

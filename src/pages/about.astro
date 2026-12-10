@@ -1,7 +1,16 @@
 ---
 import BaseLayout from "../layouts/baseLayout.astro";
+import SkillsGrid from "../components/SkillsGrid.astro";
+import { Content, frontmatter } from '../content/personal/about.md'
 ---
 
-<BaseLayout>
-	<h1>About</h1>
+<BaseLayout title={frontmatter.title}>
+    <main>
+        <h1>{frontmatter.title}</h1>
+
+        <article class="markdown-content">
+            <Content />
+            <SkillsGrid skills={frontmatter.skills} />
+        </article>
+    </main>
 </BaseLayout>
