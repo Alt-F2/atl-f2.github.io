@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 210">
+  <defs>
+    <radialGradient id="ball" cx=".28" cy=".22" r=".85">
+      <stop stop-color="#fff9de"/><stop offset=".32" stop-color="#ff9d64"/>
+      <stop offset=".82" stop-color="#9b321b"/><stop offset="1" stop-color="#ef8152"/>
+    </radialGradient>
+    <pattern id="floor" width="62" height="42" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .26 -1 .26 200 150)">
+      <rect width="62" height="42" fill="#fff1d6"/>
+      <path fill="#262422" d="M0 0h31v21H0zm31 21h31v21H31z"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="210" fill="#ffbf95"/>
+  <rect y="122" width="400" height="88" fill="url(#floor)"/>
+  <ellipse cx="222" cy="157" rx="88" ry="12" opacity=".6"/>
+  <circle cx="191" cy="95" r="65" fill="url(#ball)"/>
+  <circle cx="272" cy="139" r="34" fill="url(#ball)"/>
+</svg>

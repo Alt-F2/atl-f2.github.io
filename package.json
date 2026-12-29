@@ -14,7 +14,6 @@
   "dependencies": {
     "@iconify-json/devicon": "^1.2.90",
     "@iconify-json/lucide": "^1.2.165",
-    "astro": "^7.4.14",
-    "simple-icons": "^16.40.0"
+    "astro": "^7.4.14"
   }
 }

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 420" fill="#faf8ed" stroke="#1d1d19" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#292822" stroke="none"/>
+    </pattern>
+    <pattern id="keys" width="18" height="11" patternUnits="userSpaceOnUse">
+      <rect x="1" y="1" width="15" height="9" rx="1.5" stroke-width="1.6"/>
+    </pattern>
+    <path id="spark" d="M0-22Q2-2 16 0 2 2 0 22-2 2-16 0-2-2 0-22Z"/>
+  </defs>
+  <!-- Cable and ground shadow -->
+  <path fill="none" d="M133 254C28 244 6 303 114 323M379 261C474 262 385 319 441 322S468 369 409 359"/>
+  <path fill="#24241f" stroke="none" d="m39 363 180-89 187 6 37 71-212 54Z" opacity=".08"/>
+  <path fill="url(#dots)" stroke="none" d="m79 328 145-61 190 21-124 68Z"/>
+  <!-- Base -->
+  <path fill="#aba99e" d="m125 291 263-29v31l-70 35-193-24Z"/>
+  <path fill="#d9d6c9" d="m125 290 193 23v15l-193-24Z"/>
+  <!-- Enclosure -->
+  <path d="M110 72q0-10 10-15l66-31q5-2 15-1l187 23q13 1 13 15v204q0 10-9 14l-68 33-214-35Z"/>
+  <path fill="#c4c1b4" d="m321 87 74-36q6 3 6 12v204q0 10-9 14l-72 35Z"/>
+  <path fill="url(#dots)" stroke="none" d="m325 88 76-36v217q0 8-9 12l-72 35Z"/>
+  <path d="m208 47 22-10 77 10-22 10Z" fill="#23231f"/>
+  <path d="m217 48 12-5 65 8" stroke="#bcb9ac" stroke-width="4"/>
+  <path d="M354 98v40m7-43v40m7-43v40m7-43v40m7-43v40m7-43v40" stroke-width="4"/>
+  <g transform="translate(109 57) skewY(7)">
+    <rect width="220" height="233" rx="14"/>
+    <rect x="16" y="16" width="188" height="153" rx="15" fill="#cfccbf"/>
+    <rect x="17" y="17" width="186" height="151" rx="14" fill="url(#dots)" stroke="none"/>
+    <path d="M30 44q2-13 16-14 66-6 128 0 14 1 15 15 5 47 0 95-1 12-15 13-63 6-128 0-14-1-16-14-5-48 0-95Z" fill="#22231e"/>
+    <path d="M39 65q-1-23 9-24l24-2" fill="none" stroke="#66665a" stroke-width="4"/>
+    <!-- Pixel smile -->
+    <path fill="#ff6938" stroke="none" d="M82 61h12v29H82zm44 0h12v29h-12zm-54 43h10v10h10v9h36v-9h10v-10h10v12h-9v9h-10v8H91v-8H81v-9h-9Z"/>
+    <rect x="101" y="190" width="99" height="7" rx="3" fill="#24241e"/>
+    <circle cx="192" cy="211" r="3" fill="#ff602e" stroke-width="2"/>
+    <rect x="21" y="189" width="24" height="24" rx="4" fill="#ff602e" stroke-width="2.5"/>
+    <path d="m27 196 5 5-5 5m8 0h5" fill="none" stroke-width="2.5"/>
+  </g>
+  <!-- Keyboard -->
+  <path d="m40 349 254 3v13l-67 35-187-24Z" fill="#b7b5aa"/>
+  <path d="m40 349 187 24v27L40 376Z" fill="#e5e2d6"/>
+  <path d="m40 349 65-32 189 24v11l-67 34-187-24Z"/>
+  <path d="m40 349 65-32 189 24-67 34Z"/>
+  <g transform="matrix(1 .133 -1.25 .62 109 321)">
+    <rect width="172" height="44" fill="url(#keys)" stroke-width="2"/>
+    <rect x="40" y="34" width="90" height="9" rx="2" stroke-width="1.6"/>
+    <rect x="145" y="12" width="26" height="10" rx="2" fill="#ff602e" stroke-width="1.6"/>
+  </g>
+  <!-- Mouse -->
+  <path d="M347 352q1-13 28-23 28-10 42 7 7 13-6 20l-26 14q-41 4-38-18Z" fill="#d2cfc2"/>
+  <path d="M348 348q4-11 30-20 24-8 37 5 8 8-15 19l-17 9q-39 4-35-13Z"/>
+  <path d="M373 331q26-1 34 17m-12-11 14-8"/>
+  <use href="#spark" x="63" y="119" fill="#ff602e"/>
+  <use href="#spark" x="445" y="208" fill="#ff602e"/>
+  <use href="#spark" transform="translate(427 36) scale(.62)" fill="#24241e"/>
+  <path d="m76 69-17-13m30 4-5-17m-15 43-18-3m381 177 14-7m-8-11 4-12" fill="none"/>
+</svg>

@@ -1,16 +1,17 @@
 ---
 import BaseLayout from "../layouts/baseLayout.astro";
 import SkillsGrid from "../components/SkillsGrid.astro";
-import { Content, frontmatter } from '../content/personal/about.md'
+import { Content, frontmatter } from "../content/personal/about.md";
 ---
-
 <BaseLayout title={frontmatter.title}>
-    <main>
-        <h1>{frontmatter.title}</h1>
-
-        <article class="markdown-content">
-            <Content />
-            <SkillsGrid skills={frontmatter.skills} />
-        </article>
-    </main>
+  <article>
+    <h1>{frontmatter.title}</h1>
+    <Content />
+  </article>
+  <SkillsGrid />
 </BaseLayout>
+
+<style>
+  article { max-width: 43rem; margin-bottom: 3rem; }
+  article :global(p) { margin-top: 1.5rem; font-size: 1.125rem; }
+</style>

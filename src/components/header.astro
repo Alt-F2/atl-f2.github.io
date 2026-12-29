@@ -1,9 +1,36 @@
+---
+import Icon from "./Icon.astro";
+
+const pages = [
+  ["Home", "/"],
+  ["Projects", "/projects/"],
+  ["About", "/about/"],
+];
+---
 <header>
-    <nav aria-label="Main navigation">
-        <a href="/">Home</a>
-		<a href="/projects">Projects</a>
-		<a href="/writing">Writing</a>
-		<a href="/about">About</a>
-		<a href="/Andrew_Izedomwen_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
-    </nav>
+  <a class="brand" href="/" aria-label="Alt-F2 home">
+    <img src="/favicon.svg" width="32" height="32" alt="" /> Alt-F2
+  </a>
+  <nav aria-label="Main">
+    {pages.map(([label, href]) => (
+      <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a>
+    ))}
+    <a class="cv" href="/Andrew_Izedomwen_CV.pdf" target="_blank" rel="noopener">
+      CV <Icon name="arrow-up-right" size={16} />
+    </a>
+  </nav>
 </header>
+
+<style>
+  header, nav { display: flex; align-items: center; }
+  header { justify-content: space-between; padding-block: 1.6rem; }
+  .brand { font-size: 1.3rem; letter-spacing: -.06em; font-weight: 750; }
+  nav { gap: clamp(.85rem, 3vw, 2.25rem); font-size: .95rem; font-weight: 500; }
+  [aria-current] { text-decoration: underline var(--accent) 2px; text-underline-offset: .5rem; }
+  .cv { gap: .25rem; border: 1px solid; padding: .45rem .85rem; border-radius: .5rem; }
+  @media (max-width: 520px) {
+    .brand { font-size: 0; gap: 0; }
+    nav { font-size: .85rem; }
+    .cv { padding: .35rem; }
+  }
+</style>

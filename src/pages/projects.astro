@@ -1,7 +1,13 @@
 ---
 import BaseLayout from "../layouts/baseLayout.astro";
+import Projects from "../components/Projects.astro";
+import Icon from "../components/Icon.astro";
+import { github } from "../data/portfolio";
 ---
-
-<BaseLayout>
-	<h1>Projects</h1>
+<BaseLayout title="Projects" description="Explore Andrew Izedomwen’s software projects and their source code on GitHub.">
+  <div class="section-heading">
+    <h1>Projects</h1>
+    <a href={`${github}?tab=repositories`}>All repositories <Icon name="arrow-up-right" /></a>
+  </div>
+  <Projects />
 </BaseLayout>

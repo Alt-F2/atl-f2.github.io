@@ -1,7 +1,65 @@
 ---
 import BaseLayout from "../layouts/baseLayout.astro";
+import SkillsGrid from "../components/SkillsGrid.astro";
+import Projects from "../components/Projects.astro";
+import Icon from "../components/Icon.astro";
+import { email, github, linkedin } from "../data/portfolio";
 ---
-
 <BaseLayout>
-	<h1>Welcome</h1>
+  <section class="intro">
+    <div>
+      <p class="role">Software Engineer</p>
+      <h1>Andrew<br />Izedomwen<span>.</span></h1>
+      <p class="summary">I build full-stack applications, AI tools for developers and cloud automation. I’m also studying for an MSc in Artificial Intelligence at the University of Liverpool.</p>
+      <div class="actions">
+        <a class="contact" href={`mailto:${email}`}><Icon name="mail" />Get in touch</a>
+        <a href={github} aria-label="GitHub"><Icon brand name="github" size={26} /></a>
+        <a href={linkedin} aria-label="LinkedIn"><Icon brand name="linkedin" size={26} /></a>
+      </div>
+    </div>
+    <img src="/computer.svg" width="500" height="420" alt="" />
+  </section>
+  <SkillsGrid />
+  <section>
+    <div class="section-heading">
+      <h2>Selected projects</h2>
+      <a href="/projects/">All projects <Icon name="arrow-right" size={18} /></a>
+    </div>
+    <Projects limit={3} heading="h3" />
+  </section>
 </BaseLayout>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 3%;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .role {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    font: bold .88rem/1.4 Consolas, monospace;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+    color: var(--ink);
+  }
+  .role::before { content: ""; width: 2rem; height: 3px; background: var(--accent); }
+  h1 { letter-spacing: -.045em; line-height: .99; }
+  span { color: var(--accent); }
+  .summary { margin-block: 1.5rem 1.8rem; max-width: 31rem; font-size: clamp(1rem, 1.4vw, 1.13rem); }
+  .actions { display: flex; align-items: center; gap: 1.4rem; }
+  .actions a:hover { opacity: .75; }
+  .actions a:last-child { filter: grayscale(1) brightness(.55) contrast(2); }
+  .contact { background: var(--ink); color: white; padding: .85rem 1.3rem; border-radius: .55rem; font-weight: 600; }
+  img { height: auto; justify-self: center; }
+  .section-heading { margin-top: clamp(3rem, 5vw, 4rem); }
+  @media (max-width: 740px) {
+    .intro { grid-template-columns: 1fr; gap: 2rem; }
+    h1 { font-size: min(14vw, 5rem); }
+    img { width: min(90%, 360px); }
+  }
+</style>
